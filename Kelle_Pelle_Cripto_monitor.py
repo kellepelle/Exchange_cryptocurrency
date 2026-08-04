@@ -142,10 +142,12 @@ class CryptoMonitor:
             # Обновляем интерфейс в главном потоке
             self.root.after(0, lambda: self._update_ui(data))
 
-        except Exception as e:
-            self.root.after(0, lambda: self._show_error(str(e)))
 
-    def _update_ui(self, data):
+        except Exception as e:
+            error_message = str(e)  # Сохраняем сообщение
+            self.root.after(0, lambda msg=error_message: self._show_error(msg))  # Передаем как аргумент
+
+    def _update_ui(self, data, error_message=None):
         """Обновляет интерфейс с полученными данными"""
         try:
             for crypto in self.crypto_list:
@@ -182,11 +184,16 @@ class CryptoMonitor:
             # Обновляем статус
             self.status_label.config(text="Статус: Готово", foreground="green")
 
+            self.update_btn.config(state='normal')  # Разблокируем только при успехе
         except Exception as e:
-            self._show_error(f"Ошибка при обновлении интерфейса: {str(e)}")
-        finally:
-            # Разблокируем кнопку
-            self.update_btn.config(state='normal')
+            self._show_error(...)  # Разблокируется внутри _show_error
+
+            # Это создает новое окно для пользователя
+            messagebox.showerror(
+                "Ошибка",
+                error_message,
+                parent=self.root
+            )
 
     def _show_error(self, error_message):
         """Показывает сообщение об ошибке"""

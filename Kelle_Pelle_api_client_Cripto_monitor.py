@@ -2,24 +2,15 @@ import requests
 import json
 from datetime import datetime
 
-
+"""Клиент для работы с CoinGecko API"""
 class CryptoAPIClient:
-    """Клиент для работы с CoinGecko API"""
+
 
     def __init__(self):
         self.base_url = "https://api.coingecko.com/api/v3"
         self.timeout = 10
 
     def get_prices(self, crypto_ids):
-        """
-        Получает текущие цены и изменения для списка криптовалют
-
-        Args:
-            crypto_ids: список ID криптовалют (например, ['bitcoin', 'ethereum'])
-
-        Returns:
-            dict: данные с ценами и изменениями или None при ошибке
-        """
         try:
             ids = ",".join(crypto_ids)
             url = f"{self.base_url}/simple/price?ids={ids}&vs_currencies=usd&include_24hr_change=true"
@@ -41,5 +32,5 @@ class CryptoAPIClient:
             raise Exception(f"Неизвестная ошибка: {str(e)}")
 
     def get_timestamp(self):
-        """Возвращает текущее время для отображения"""
+        """Текущее время для отображения"""
         return datetime.now().strftime("%H:%M")
